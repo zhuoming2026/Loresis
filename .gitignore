@@ -1,0 +1,20 @@
+# Release assets are uploaded to GitHub Releases, not committed here.
+*.dmg
+*.pkg
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.blockmap
+Loresis-*.zip
+
+# Local build output
+release/
+dist/
+artifacts/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
