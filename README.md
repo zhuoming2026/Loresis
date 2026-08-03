@@ -6,9 +6,7 @@ Loresis 是一个本地优先的 AI RPG / RP Story 创作工作台。
 
 **首个对外版本：`0.1.0`**
 
-[下载最新版本](../../releases/latest) · [查看新手教程](tutorial/tutorial-manual.html) · [隐私说明](PRIVACY.md) · [支持与反馈](SUPPORT.md) · [更新日志](CHANGELOG.md)
-
-![Loresis Demo](tutorial/tutorial-assets/tutorial-story-zone.png)
+[下载最新版本](../../releases/latest) · [查看新手教程](https://zhuoming2026.github.io/Loresis) · [隐私说明](PRIVACY.md) · [支持与反馈](SUPPORT.md) · [更新日志](CHANGELOG.md)
 
 ## Loresis 是什么
 
@@ -29,7 +27,7 @@ Loresis 面向喜欢角色扮演、AI RPG 和长篇故事创作的用户。
 
 ## 开始使用
 
-第一次使用建议直接阅读[新手教程](tutorial/tutorial-manual.html)。教程会带你完成模型配置、角色卡导入、创世、故事解析、开局和第一轮写作。
+第一次使用建议直接阅读[新手教程](https://zhuoming2026.github.io/Loresis)。教程会带你完成模型配置、角色卡导入、创世、故事解析、开局和第一轮写作。
 
 Loresis 支持两条主路径：
 
@@ -70,7 +68,7 @@ Loresis 会尽量兼容常见角色卡格式。复杂的 MVU、脚本、HTML 或
 
 ### Loresis 是开源软件吗？
 
-不是。Loresis 是闭源专有软件，公开仓库只提供发行说明、教程和二进制安装包。
+不是。Loresis 是闭源专有软件，公开仓库只提供发行说明、教程入口和二进制安装包。
 
 ### 可以商业使用吗？
 
