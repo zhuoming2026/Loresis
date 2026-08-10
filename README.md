@@ -37,6 +37,36 @@ Loresis 支持两条主路径：
 创建世界 → 保存为故事 → 故事解析 → 选择开场/主角/写手 → 开始故事
 ```
 
+## Docker 部署（可选）
+
+Loresis 提供 Docker 镜像，适合 NAS、Linux 服务器或不想安装桌面版的场景。通过浏览器访问，数据保存在本地卷中。
+
+**前置要求**：已安装 Docker（含 compose 插件）。
+
+**快速开始**（一行命令，数据保存在 `~/loresis-data/`）：
+
+```bash
+docker run -d --name loresis -p 3000:3000 -v ~/loresis-data:/data \
+  ghcr.io/zhuoming2026/loresis:latest
+```
+
+然后打开 http://localhost:3000 ，首次进入设置页填写模型配置即可使用。
+
+**使用 compose**（便于升级与管理）：
+
+```bash
+mkdir loresis && cd loresis
+# 下载 [compose.yaml](compose.yaml) 与 [.env.example](.env.example)（右键另存）
+cp .env.example .env    # 必选：compose 的 env_file 要求 .env 存在（空文件也可，配置留到设置页填写）
+docker compose up -d
+```
+
+**升级**：`docker compose pull && docker compose up -d`（或 `docker pull` + `docker rm -f` + 重新 `docker run`）。数据在卷中，升级不丢。
+
+**数据备份**：备份数据目录（如 `~/loresis-data/`）即可，角色卡、故事、会话与模型配置都在其中。
+
+> 安全提示：Loresis 没有内置登录鉴权。请仅在受信任的局域网中使用，不要直接把端口暴露到公网；如需远程访问，建议通过反向代理（如 Caddy、nginx）加 basic auth，或使用 Tailscale 等私有网络。
+
 ## 支持的内容
 
 - PNG、WebP、JPEG、JSON 角色卡；
