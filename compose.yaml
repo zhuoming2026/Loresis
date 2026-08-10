@@ -1,27 +1,34 @@
-# Loresis Docker 部署示例（compose v2）
+# Loresis Docker 部署（compose v2）
 # 用法：
-#   1. 复制 .env.example 为 .env 并填写模型配置。
-#      注意：env_file 要求 .env 文件必须存在，可以先 cp .env.example .env（空文件也可以，
-#      配置留到首次启动后在设置页填写，设置页保存会写回 <数据卷>/.env）
-#   2. docker compose up -d
-#   3. 浏览器打开 http://localhost:3000
-# 数据保存在 ./loresis-data/（角色卡、会话、.env 均在此），备份即备份该目录。
+#   1. docker compose up -d          # 启动（无需准备任何文件）
+#   2. 浏览器打开 http://localhost:3000
+#   3. 首次进入设置页填写模型配置（自动保存到数据卷内的 .env，重启不丢）
+# 数据保存在 ./loresis-data/（角色卡、会话、模型配置均在此），备份即备份该目录。
 services:
   loresis:
     # 实际发布地址以版本发布说明为准；latest 指向最新版本
     image: ghcr.io/zhuoming2026/loresis:latest
     container_name: loresis
     ports:
-      # 左侧端口可改（如 3100:3000），占用时调整
+      # 左侧端口可改（如 3100:3000），宿主端口占用时调整
       - "3000:3000"
     volumes:
       # 数据卷：升级/重建容器不丢数据
       - ./loresis-data:/data
-    env_file:
-      - .env
     environment:
       # 数据根目录（镜像内约定，无需修改）
       STORY_RUNTIME_PROJECT_ROOT: /data
+      # 可选：想用环境变量初始化模型配置（优先级高于设置页写入的 .env）
+      # STORY_AGENT_API_KEY: sk-xxx
+      # STORY_AGENT_BASE_URL: https://api.deepseek.com
+      # STORY_AGENT_MODEL: deepseek-v4-flash
     restart: unless-stopped
+    healthcheck:
+      # 镜像内无 curl/wget，用 Node 内置 fetch 探测首页
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     # 安全提示：本应用无内置登录鉴权。
     # 不要直接暴露到公网；建议仅局域网使用，或通过 Caddy/nginx 反向代理加 basic auth。

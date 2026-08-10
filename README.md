@@ -52,14 +52,15 @@ docker run -d --name loresis -p 3000:3000 -v ~/loresis-data:/data \
 
 然后打开 http://localhost:3000 ，首次进入设置页填写模型配置即可使用。
 
-**使用 compose**（便于升级与管理）：
+**使用 compose**（便于升级与管理，无需准备任何文件）：
 
 ```bash
 mkdir loresis && cd loresis
-# 下载 [compose.yaml](compose.yaml) 与 [.env.example](.env.example)（右键另存）
-cp .env.example .env    # 必选：compose 的 env_file 要求 .env 存在（空文件也可，配置留到设置页填写）
+# 下载 [compose.yaml](compose.yaml)（右键另存到当前目录）
 docker compose up -d
 ```
+
+启动后打开 http://localhost:3000 ，首次进入设置页填写模型配置即可使用（配置自动保存到数据卷，重启不丢）。需要自定义模型服务商时，可参考 [.env.example](.env.example) 用环境变量覆盖。
 
 **升级**：`docker compose pull && docker compose up -d`（或 `docker pull` + `docker rm -f` + 重新 `docker run`）。数据在卷中，升级不丢。
 
