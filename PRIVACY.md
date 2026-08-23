@@ -1,6 +1,6 @@
 # Loresis 隐私说明
 
-> 适用版本：Loresis 0.1.2 及其对应 Release。后续版本如改变数据处理方式，会在本文件和 Release 说明中更新。
+> 适用版本：Loresis 0.1.3 及其对应 Release。后续版本如改变数据处理方式，会在本文件和 Release 说明中更新。
 
 ## 本地数据
 
